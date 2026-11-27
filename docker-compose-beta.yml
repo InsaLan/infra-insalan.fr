@@ -3,7 +3,7 @@ services:
   backend:
     build:
       context: ./backend
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
     image: insalan/backend-beta
     restart: unless-stopped
     environment:
@@ -34,10 +34,9 @@ services:
       RIOT_API_KEY: ${RIOT_API_KEY}
       FACEIT_API_KEY: ${FACEIT_API_KEY}
       DEV: ${DEV}
-
+    user: 1000:1000
     volumes:
       - ./volumes/beta/backend:/app/v1
-      - ./backend:/app
     expose:
       - 8000
     networks:
@@ -89,9 +88,9 @@ services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
     image: insalan/frontend-beta
-    restart: unless-stopped
+    user: 1000:1000
     environment:
       - VITE_API_URL=${PROTOCOL}://api.beta.${WEBSITE_HOST}/v${API_VERSION}
       - NODE_ENV=${FRONTEND_NODE_ENV}
@@ -100,17 +99,12 @@ services:
       - WATCHPACK_POLLING
       - CHOKIDAR_USEPOLLING
     volumes:
-      - ./frontend:/src
-    expose:
-      - "5173"
+      - ./volumes/beta/frontend:/src/dist
     networks:
       - backend
 
   nginx:
-    build:
-      context: ./nginx
-      dockerfile: Dockerfile.dev
-    image: insalan/nginx-beta
+    image: nginx
     restart: unless-stopped
     environment:
       - NGINX_HOST=beta.${WEBSITE_HOST}
@@ -121,6 +115,7 @@ services:
     ports:
       - "${PREPROD_NGINX_PORT}:80"
     volumes:
+      - ./volumes/beta/frontend:/usr/share/nginx/frontend:ro
       - ./volumes/beta/backend:/usr/share/nginx/html:ro
       - ./nginx/templates/beta:/etc/nginx/templates:ro
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro

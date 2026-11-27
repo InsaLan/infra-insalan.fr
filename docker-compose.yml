@@ -108,7 +108,7 @@ services:
       - "${PROD_NGINX_PORT}:80"
     volumes:
       - ./volumes/prod/backend:/usr/share/nginx/html
-      - ./volumes/prod/frontend:/usr/share/nginx/html/frontend
+      - ./volumes/prod/frontend:/usr/share/nginx/html/frontend:ro
       - ./nginx/templates/prod:/etc/nginx/templates:ro
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./volumes/prod/nginx/logs:/var/log/nginx
