@@ -90,14 +90,11 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     image: insalan/frontend-beta
-    user: 1000:1000
     environment:
       - VITE_API_URL=${PROTOCOL}://api.beta.${WEBSITE_HOST}/v${API_VERSION}
       - NODE_ENV=${FRONTEND_NODE_ENV}
       - VITE_WEBSITE_HOST=beta.${WEBSITE_HOST}
       - VITE_SESSION_COOKIE_AGE=${SESSION_COOKIE_AGE}
-      - WATCHPACK_POLLING
-      - CHOKIDAR_USEPOLLING
     volumes:
       - ./volumes/beta/frontend:/src/dist
     networks:
