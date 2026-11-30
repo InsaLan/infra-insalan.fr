@@ -35,8 +35,6 @@ services:
       FACEIT_API_KEY: ${FACEIT_API_KEY}
       DEV: ${DEV}
     user: 1000:1000
-    volumes:
-      - ./volumes/beta/backend:/app/v1
     expose:
       - 8000
     networks:
@@ -89,14 +87,12 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${PROTOCOL}://api.beta.${WEBSITE_HOST}/v${API_VERSION}
+        - NODE_ENV=${FRONTEND_NODE_ENV}
+        - VITE_WEBSITE_HOST=beta.${WEBSITE_HOST}
+        - VITE_SESSION_COOKIE_AGE=${SESSION_COOKIE_AGE}
     image: insalan/frontend-beta
-    environment:
-      - VITE_API_URL=${PROTOCOL}://api.beta.${WEBSITE_HOST}/v${API_VERSION}
-      - NODE_ENV=${FRONTEND_NODE_ENV}
-      - VITE_WEBSITE_HOST=beta.${WEBSITE_HOST}
-      - VITE_SESSION_COOKIE_AGE=${SESSION_COOKIE_AGE}
-    volumes:
-      - ./volumes/beta/frontend:/src/dist
     networks:
       - backend
 
